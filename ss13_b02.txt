@@ -1,0 +1,13 @@
+PHẦN A
+1. Câu lệnh UPDATE để quan sát lỗi
+
+SQL
+UPDATE Appointments 
+SET status = 'Completed' 
+WHERE appointment_id = 104;
+
+Đối tượng cần dùng Để kiểm tra xem một lịch khám trước đó đã hoàn thành hay chưa, ta bắt buộc phải sử dụng đối tượng OLD
+
+Nguyên nhân cốt lõi: * OLD.status là trạng thái hiện tại (trước khi sửa) trong cơ sở dữ liệu, còn NEW.status là trạng thái mới (đang hướng tới) mà người dùng muốn cập nhật
+
+Do lập trình viên cũ dùng IF NEW.status = 'Completed', trigger sẽ chặn đứng mọi hành vi thay đổi trạng thái nếu đích đến của nó là 'Completed'. Điều này vô tình làm "tê liệt" hệ thống vì bác sĩ/tiếp tân không bao giờ có thể bấm hoàn thành một ca khám bệnh từ 'Pending' sang 'Completed
